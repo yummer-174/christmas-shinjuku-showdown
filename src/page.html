@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>雪落平安夜 · Christmas Eve</title>
+<title>圣诞快乐，但是新宿决战</title>
 <style>
 :root{color-scheme:dark;--cream:#fff1d1;--honey:#f6d291;--glass:rgba(10,25,48,.61);--line:rgba(228,236,255,.24);--gap:clamp(18px,3.35vw,60px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -15,8 +15,9 @@ button:hover,button:focus-visible{color:var(--honey);background:#253956df;border
 button[aria-pressed=true]{background:#ffe9ba;color:#22334a}
 button svg,svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;flex:none}
 button.pill{padding:0 17px;font-size:13px;letter-spacing:1.2px}
-#brand{position:absolute;left:var(--gap);top:clamp(21px,4.8vh,54px);text-shadow:0 2px 18px #001333,0 1px 4px #0c2036;text-align:center}
+#brand{position:absolute;left:var(--gap);top:clamp(21px,4.8vh,54px);max-width:calc(100% - var(--gap) - var(--gap) - 220px);text-shadow:0 2px 18px #001333,0 1px 4px #0c2036;text-align:center}
 h1{font-family:STXingkai,"华文行楷",KaiTi,"STKaiti",serif;font-size:clamp(32px,3.28vw,55px);font-weight:400;letter-spacing:.08em;line-height:1.2;margin:0}
+#brand h1 span{white-space:nowrap}
 #brand small,.kicker{display:flex;align-items:center;justify-content:center;gap:9px;font:11px Georgia,serif;letter-spacing:.27em;margin-top:7px;color:var(--honey)}
 #brand small:before,#brand small:after,.kicker:before,.kicker:after{content:"";display:block;height:1px;width:23px;background:linear-gradient(90deg,transparent,#ffdc96)}
 #brand small:after,.kicker:after{transform:rotate(180deg)}
@@ -57,14 +58,15 @@ textarea{display:block;resize:none;width:100%;font-size:16px;line-height:1.7;fon
 [hidden]{display:none!important}
 @media(pointer:coarse){.walking #stick{display:grid}}
 @media(max-width:880px){#hint{display:none}.top,.right{gap:6px}button{height:38px;min-width:38px}#brand small{font-size:9px;letter-spacing:2px}}
-@media(max-width:620px){#brand{top:23px;left:19px}h1{font-size:27px}#brand small{font-size:8px;gap:4px;letter-spacing:1.6px}#brand small:after,#brand small:before{width:12px}.top{top:22px;right:14px}.top button{height:34px;min-width:34px}svg.i{width:17px;height:17px}button.pill{padding:0 12px;gap:6px}.left,.right{bottom:max(23px,env(safe-area-inset-bottom))}}
-@media(max-height:530px){#brand{top:11px}#brand h1{font-size:25px}.top{top:12px}#places{max-height:74vh;overflow:auto}#hint{display:none}}
+@media(max-width:620px){#brand{top:23px;left:19px;max-width:calc(100% - 196px)}#brand h1{font-size:clamp(17px,5.4vw,26px)}#brand small{font-size:8px;gap:4px;letter-spacing:1.6px}#brand small:after,#brand small:before{width:12px}.top{top:22px;right:14px}.top button{height:34px;min-width:34px}svg.i{width:17px;height:17px}button.pill{padding:0 12px;gap:6px}.left,.right{bottom:max(23px,env(safe-area-inset-bottom))}}
+@media(max-height:530px){#brand{top:11px}.top{top:12px}#places{max-height:74vh;overflow:auto}#hint{display:none}}
+@media(max-height:530px) and (min-width:621px){#brand h1{font-size:25px}}
 </style>
 </head>
 <body>
 <canvas id="scene" tabindex="0" aria-label="三维圣诞小镇，拖动旋转视角，滚轮调节距离"></canvas>
 <div id="ui">
-<div id="brand"><h1>雪落平安夜</h1><small>CHRISTMAS EVE</small></div>
+<div id="brand"><h1><span>圣诞快乐，</span><wbr><span>但是新宿决战</span></h1><small>CHRISTMAS EVE</small></div>
 <div class="top">
 <button id="snow" title="切换降雪量" data-icon="snow"></button>
 <button id="dim" title="调暗灯光" data-icon="moon"></button>
