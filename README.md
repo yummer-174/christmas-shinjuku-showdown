@@ -4,7 +4,7 @@
 
 ## 开玩
 
-下载 [离线网页](release/雪落平安夜.html)，用 Chrome 或 Edge 打开。
+[在线试玩](https://yummer-174.github.io/christmas-shinjuku-showdown/) · [下载离线网页](release/雪落平安夜.html)
 
 - 左键拖动旋转视角，右键拖动平移，滚轮缩放。
 - 按 `F` 切换步行，`WASD` 移动，`R` 回到广场。

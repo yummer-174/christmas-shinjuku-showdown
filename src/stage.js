@@ -1,8 +1,10 @@
 import {$} from './interface.js'
 
-// Decode only when first requested. Blob URLs keep native seeking available offline.
-function embeddedMovie(){
- const element=$('movieData'),text=element.textContent.trim()
+// Resolve the hosted file or decode the offline copy when playback first starts.
+function defaultMovieUrl(){
+ const element=$('movieData')
+ if(element.dataset.src)return new URL(element.dataset.src,document.baseURI).href
+ const text=element.textContent.trim()
  const parts=[]
  for(let i=0;i<text.length;i+=262144){
   const portion=text.slice(i,i+262144)
@@ -46,7 +48,7 @@ export function theatre(ctx,control){
   const request=++attempt
   start.hidden=true
   try{
-   if(!custom&&!original)original=embeddedMovie()
+   if(!custom&&!original)original=defaultMovieUrl()
    const src=custom||original
    if(video.src!==src)video.src=src
    else if(restart)video.currentTime=0
