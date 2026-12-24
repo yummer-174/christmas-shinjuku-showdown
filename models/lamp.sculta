@@ -1,0 +1,9 @@
+# Turned metal street light, luminous core, brass trim
+pole = revolve([(0,0),(.23,0),(.23,.08),(.2,.11),(.18,.14),(.16,.20),(.14,.48),(.112,.55),(.096,.6),(.077,.62),(.054,2.4),(.096,2.45),(.12,2.52),(.23,2.6),(.23,2.66),(0,2.66)],segs=20) | smooth()
+gold_ankle = torus(.132,.018,segs=20,rings=6,at=(0,0,.5)) | smooth()
+gold_base = torus(.217,.018,segs=20,rings=6,at=(0,0,2.65))
+light_glass = cone(.202,.309,.5,segs=6,z0=2.65)
+top = revolve([(0,3.14),(.36,3.14),(.36,3.2),(.114,3.4),(.055,3.46),(0,3.46)],segs=12)
+snow_cap = revolve([(0,3.2),(.36,3.2),(.358,3.24),(.12,3.44),(.052,3.48),(0,3.48)],segs=12)
+gold_ball = sphere(.061,at=(0,0,3.484),segs=12) | smooth()
+struts = union([tube([(.203*cos(i*pi/3),.203*sin(i*pi/3),2.65),(.313*cos(i*pi/3),.313*sin(i*pi/3),3.16)],r=.022) for i in range(6)])
